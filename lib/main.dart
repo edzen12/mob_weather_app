@@ -37,7 +37,15 @@ Widget _buildBody() {
             padding: EdgeInsets.all(4),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
-              children: [_weatherDescription(), Divider(), _temperature()],
+              children: [
+                _weatherDescription(),
+                Divider(),
+                _temperature(),
+                Divider(),
+                _temperatureForecast(),
+                Divider(),
+                _footerRating(),
+              ],
             ),
           ),
         ),
@@ -104,6 +112,43 @@ Row _temperature() {
           ),
         ],
       ),
+    ],
+  );
+}
+
+Wrap _temperatureForecast() {
+  return Wrap(
+    spacing: 10,
+    children: List.generate(6, (int index) {
+      return Chip(
+        label: Text('${index + 33}°C', style: TextStyle(fontSize: 15)),
+        avatar: Icon(Icons.wb_cloudy, color: Colors.blue),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(4),
+          side: BorderSide(color: const Color.fromARGB(255, 71, 129, 255)),
+        ),
+        backgroundColor: Colors.white12,
+      );
+    }),
+  );
+}
+
+Row _footerRating() {
+  var stars = Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Icon(Icons.star, size: 17, color: Colors.yellow),
+      Icon(Icons.star, size: 17, color: Colors.yellow),
+      Icon(Icons.star, size: 17, color: Colors.yellow),
+      Icon(Icons.star, size: 17, color: Colors.yellow),
+      Icon(Icons.star, size: 17, color: Colors.black),
+    ],
+  );
+  return Row(
+    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+    children: [
+      Text('Инфо из gismeteo.ru', style: TextStyle(fontSize: 15)),
+      stars,
     ],
   );
 }
